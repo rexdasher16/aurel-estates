@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+/* AUREL ESTATES design tokens: luxury minimalist, warm ivory and charcoal with champagne gold. */
+:root {
+  --charcoal: #171717;
+  --charcoal-2: #212020;
+  --ivory: #f7f5f0;
+  --beige: #e9e3d8;
+  --taupe: #a69c8d;
+  --gold: #b99a65;
+  /* Gold is too light for small text on ivory (about 2.4:1), so text on light uses this darker tone. */
+  --gold-deep: #7a5f2e;
+  --paper-muted: #6b6256;
+  --white: #ffffff;
+}
+
+@theme inline {
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-2: var(--charcoal-2);
+  --color-ivory: var(--ivory);
+  --color-beige: var(--beige);
+  --color-taupe: var(--taupe);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-paper-muted: var(--paper-muted);
+  --font-display: var(--nf-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--nf-body), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+
+@layer components {
+  /* Two tones. Everything inside a section inherits colours from its tone. */
+  .tone-light {
+    background: var(--ivory);
+    color: var(--charcoal);
+  }
+  .tone-beige {
+    background: var(--beige);
+    color: var(--charcoal);
+  }
+  .tone-dark {
+    background: var(--charcoal);
+    color: var(--ivory);
+  }
+  .tone-light .muted,
+  .tone-beige .muted {
+    color: var(--paper-muted);
+  }
+  .tone-dark .muted {
+    color: var(--taupe);
+  }
+  .tone-light .accent,
+  .tone-beige .accent {
+    color: var(--gold-deep);
+  }
+  .tone-dark .accent {
+    color: var(--gold);
+  }
+  .tone-light .hairline,
+  .tone-beige .hairline {
+    border-color: rgba(23, 23, 23, 0.14);
+  }
+  .tone-dark .hairline {
+    border-color: rgba(247, 245, 240, 0.16);
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid rgba(23, 23, 23, 0.1);
+    border-radius: 0.25rem;
+  }
+  .tone-dark .card {
+    background: var(--charcoal-2);
+    border-color: rgba(247, 245, 240, 0.12);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.125rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .btn-md {
+    padding: 0.85rem 1.6rem;
+  }
+  .btn-sm {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.75rem;
+  }
+  .btn-primary {
+    background: var(--charcoal);
+    color: var(--ivory);
+    border: 1px solid var(--charcoal);
+  }
+  .btn-primary:hover {
+    background: var(--gold-deep);
+    border-color: var(--gold-deep);
+  }
+  .tone-dark .btn-primary {
+    background: var(--gold);
+    color: var(--charcoal);
+    border-color: var(--gold);
+  }
+  .tone-dark .btn-primary:hover {
+    background: var(--ivory);
+    border-color: var(--ivory);
+  }
+  .btn-outline {
+    border: 1px solid rgba(23, 23, 23, 0.45);
+    color: var(--charcoal);
+  }
+  .btn-outline:hover {
+    border-color: var(--gold-deep);
+    color: var(--gold-deep);
+  }
+  .tone-dark .btn-outline {
+    border-color: rgba(247, 245, 240, 0.5);
+    color: var(--ivory);
+  }
+  .tone-dark .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Form controls */
+  .field {
+    width: 100%;
+    border: 1px solid rgba(23, 23, 23, 0.25);
+    background: var(--white);
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9375rem;
+    color: var(--charcoal);
+    border-radius: 0.125rem;
+    transition: border-color 0.2s ease;
+  }
+  .field:hover {
+    border-color: rgba(23, 23, 23, 0.5);
+  }
+  .field:focus {
+    border-color: var(--gold-deep);
+    outline: none;
+  }
+  .field[aria-invalid="true"] {
+    border-color: #b3261e;
+  }
+  .field-error {
+    color: #b3261e;
+  }
+
+  .pill {
+    border: 1px solid rgba(23, 23, 23, 0.25);
+    padding: 0.45rem 0.95rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border-radius: 9999px;
+    transition: all 0.2s ease;
+  }
+  .pill:hover {
+    border-color: var(--gold-deep);
+  }
+  .pill[aria-pressed="true"] {
+    background: var(--charcoal);
+    color: var(--ivory);
+    border-color: var(--charcoal);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 3px;
+}
+.tone-dark :focus-visible {
+  outline-color: var(--gold);
+}
+
+/* Restrained motion: a gentle reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-in {
+  opacity: 0;
+  animation: hero-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pop-in {
+  animation: pop 0.25s ease-out;
+}
+
+dialog.lightbox {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(15, 15, 15, 0.96);
+  color: var(--ivory);
+}
+dialog.lightbox::backdrop {
+  background: rgba(10, 10, 10, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .hero-in,
+  .pop-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
